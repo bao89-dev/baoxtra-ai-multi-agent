@@ -1,0 +1,18 @@
+{
+  "project_title": "BaoXtra — báo cáo kiểm thử",
+  "owner": "Thế Bảo",
+  "target_repo": "bao89-dev/baoxtra-ai-multi-agent",
+  "base_sha": "a95d667d233158fa12e4e80019296f421fdbbeb1",
+  "mode": "REVIEW_ONLY",
+  "objective": "Tạo báo cáo kiểm thử bằng tiếng Việt và hiển thị trên điện thoại.",
+  "features": [
+    {"id":"API","title":"Tổng hợp kết quả CI","depends_on":[],
+     "criteria":["Thiếu log phải hiển thị CHƯA XÁC MINH."]},
+    {"id":"UI","title":"Dựng thẻ trạng thái với dữ liệu mẫu","depends_on":[],
+     "criteria":["Ở chiều rộng 375 px, trạng thái và SHA không bị che."]},
+    {"id":"LINK","title":"Kết nối thẻ với API chỉ đọc","depends_on":["API","UI"],
+     "criteria":["Khi API mất kết nối, thẻ không hiển thị PASS."]}
+  ],
+  "risk_flags":["external_data"],
+  "limits":{"budget_cents":50,"spent_cents":5,"round_cents":10,"max_retries":3,"retries_used":0}
+}

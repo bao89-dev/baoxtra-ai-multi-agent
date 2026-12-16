@@ -1,0 +1,108 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "scope": {
+      "const": "CI_ONLY"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+    },
+    "target_repo": {
+      "const": "bao89-dev/baoxtra-ai-multi-agent"
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "run_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "contract_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "verifier": {
+      "const": "BX-MA-001"
+    },
+    "workflow_id": {
+      "const": 407700992
+    },
+    "run_attempt": {
+      "const": 1
+    },
+    "job_ids": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unit-tests": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frontend": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "unit-tests",
+        "frontend"
+      ]
+    },
+    "artifact_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "log_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "log_path": {
+      "const": "test-output.txt"
+    },
+    "result": {
+      "const": "PASS"
+    },
+    "exit_code": {
+      "const": 0
+    },
+    "provenance": {
+      "const": "GITHUB_ACTIONS_VERIFIED"
+    },
+    "ci_run_url": {
+      "type": "string",
+      "format": "uri"
+    }
+  },
+  "required": [
+    "schema_version",
+    "scope",
+    "task_id",
+    "target_repo",
+    "commit_sha",
+    "run_id",
+    "contract_sha256",
+    "verifier",
+    "workflow_id",
+    "run_attempt",
+    "job_ids",
+    "artifact_id",
+    "artifact_sha256",
+    "log_sha256",
+    "log_path",
+    "result",
+    "exit_code",
+    "provenance",
+    "ci_run_url"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

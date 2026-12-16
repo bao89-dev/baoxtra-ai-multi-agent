@@ -1,0 +1,36 @@
+{
+  "project_title": "BaoXtra — báo cáo kiểm thử",
+  "owner": "Thế Bảo",
+  "target_repo": "bao89-dev/baoxtra-ai-multi-agent",
+  "base_sha": "5cfdb6c9dc925a7fac23709ade2afc074882eaf6",
+  "mode": "REVIEW_ONLY",
+  "objective": "Kiểm tra trạng thái và hiển thị kết quả bằng tiếng Việt.",
+  "features": [
+    {
+      "id": "API",
+      "title": "Tổng hợp trạng thái",
+      "depends_on": [],
+      "criteria": [
+        "Thiếu kết quả phải bị chặn."
+      ]
+    },
+    {
+      "id": "UI",
+      "title": "Hiển thị nhãn",
+      "depends_on": [],
+      "criteria": [
+        "BLOCKED hiển thị Chưa xác minh."
+      ]
+    }
+  ],
+  "risk_flags": [
+    "external_data"
+  ],
+  "limits": {
+    "budget_cents": 50,
+    "spent_cents": 5,
+    "round_cents": 10,
+    "max_retries": 3,
+    "retries_used": 0
+  }
+}

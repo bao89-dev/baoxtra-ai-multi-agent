@@ -1,0 +1,15 @@
+{
+  "plan_sha256": "5e2d618bd2e0a7c7100f9c60a36ac8796ec10bc36a1830537eb4f1f74a69be1e",
+  "paths": {
+    "dev:API": [
+      "features/status.py"
+    ],
+    "dev:UI": [
+      "features/labels.py"
+    ]
+  },
+  "tests": {
+    "API.1": "import unittest\nfrom features.status import status\n\nclass TestStatus(unittest.TestCase):\n    def test_missing(self):\n        self.assertEqual(status(None), 'BLOCKED')\n",
+    "UI.1": "import unittest\nfrom features.status import status\nfrom features.labels import label\n\nclass TestLabel(unittest.TestCase):\n    def test_label(self):\n        self.assertEqual(label(status(None)), 'Chưa xác minh')\n"
+  }
+}

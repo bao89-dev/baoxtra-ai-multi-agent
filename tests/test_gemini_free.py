@@ -16,6 +16,7 @@ def response(vote="OK", total=60):
 
 class GeminiFree(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch("builtins.print"))
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.home = Path(tmp.name)

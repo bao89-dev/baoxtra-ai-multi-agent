@@ -1,0 +1,32 @@
+{
+  "id": "demo-001",
+  "round_micro": 50000,
+  "day_micro": 100000,
+  "output_tokens": 512,
+  "members": {
+    "gpt": {
+      "model": "EXAMPLE-gpt",
+      "input_nano": 1000,
+      "output_nano": 2000,
+      "input_bound": 4096
+    },
+    "claude": {
+      "model": "EXAMPLE-claude",
+      "input_nano": 1000,
+      "output_nano": 2000,
+      "input_bound": 4096
+    },
+    "gemini": {
+      "model": "EXAMPLE-gemini",
+      "input_nano": 1000,
+      "output_nano": 2000,
+      "input_bound": 4096
+    },
+    "deepseek": {
+      "model": "EXAMPLE-deepseek",
+      "input_nano": 1000,
+      "output_nano": 2000,
+      "input_bound": 4096
+    }
+  }
+}

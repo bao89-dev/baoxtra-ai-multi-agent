@@ -1,0 +1,52 @@
+name: V1.5 Fast Gate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  bundle-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'jsonschema>=4.20,<5'
+      - run: docker build -t baoxtra-gate:1.5 tools/fastgate
+      - name: Run reviewed fixture in restricted containers
+        run: |
+          set -o pipefail
+          python -m agency.fast_gate --request examples/team/request.json --policy examples/team/policy.json \
+            --a examples/team/a.json --b examples/team/b.json --db "$RUNNER_TEMP/ledger.db" \
+            --reviewed-sha bb572fdf572d0eb7d403a04ea3718723792a8f7cd78466dd4d198748888f6bc0 | tee fast-gate.json
+      - name: Check blocking behavior in real containers
+        run: python -m tools.fastgate.smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fast-gate-report
+          path: fast-gate.json
+          if-no-files-found: error
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pip-audit
+      - name: Audit resolved Control API dependencies
+        run: python -m pip_audit --strict -r requirements-control-api.txt -f json -o dependency-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit
+          path: dependency-audit.json
+          if-no-files-found: error

@@ -32,9 +32,15 @@ def payload(provider, model, prompt, limit):
     return ("/v1/messages" if provider == "claude" else "/chat/completions"), body
 
 
-def send(provider, model, prompt, limit):
+class ProviderError(ValueError):
+    def __init__(self, status):
+        super().__init__("HTTP")
+        self.status = status
+
+
+def send(provider, model, prompt, limit, *, api_key=None):
     host, env, _ = SERVICES[provider]
-    key = os.environ[env]
+    key = os.environ[env] if api_key is None else api_key
     path, body = payload(provider, model, prompt, limit)
     headers = {"Content-Type": "application/json"}
     if provider == "gemini":
@@ -47,7 +53,8 @@ def send(provider, model, prompt, limit):
     try:
         connection.request("POST", path, json.dumps(body).encode(), headers)
         response = connection.getresponse()
-        check(response.status == 200, "HTTP")
+        if response.status != 200:
+            raise ProviderError(response.status)
         data = response.read(262145)
         check(len(data) <= 262144, "SIZE")
         return json.loads(data, object_pairs_hook=unique)
